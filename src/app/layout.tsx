@@ -21,13 +21,16 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover", // Required for safe area insets on iOS
-  themeColor: "#7c3aed",
+  themeColor: "#1D5D8B",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Cellar Door",
-  description: "Track your wine collection with AI-powered insights",
+  title: {
+    default: "Cripp Drinks",
+    template: "%s | Cripp Drinks",
+  },
+  description: "Private cellar & drinks collection.",
   icons: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
@@ -36,20 +39,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Cellar Door",
-  },
-  alternates: {
-    // Standard feed autodiscovery: readers, aggregators, and crawlers find
-    // the blog through this link.
-    types: { "application/rss+xml": `${SITE_URL}/feed.xml` },
-  },
-  // AdSense site verification. Google's reviewer and the "verify code" check
-  // read the served HTML head — the ads script itself only loads after cookie
-  // consent (AdSenseLoader), which no crawler grants, so without this tag the
-  // site reads as "code missing" and cannot be approved. The publisher id is
-  // public: it is published verbatim in /ads.txt.
-  other: {
-    "google-adsense-account": "ca-pub-7508799616295186",
+    title: "Cripp Drinks",
   },
 };
 
