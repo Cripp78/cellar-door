@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { SITE_URL } from "@/lib/site-url";
 import { isSingleUserMode } from "@/lib/single-user";
-import LandingPage from "./landing-client";
 
 export const metadata: Metadata = {
-  title: "Cellar Door — AI Wine Cellar Management",
-  description:
-    "Open-source, AI-powered wine cellar management — track, organize, and analyze your collection with label scanning, community scores, and a visual cellar map. Free to self-host.",
+  title: "Cripp Drinks",
+  description: "Private cellar & drinks collection.",
   alternates: {
     canonical: SITE_URL,
-    types: { "application/rss+xml": `${SITE_URL}/feed.xml` },
   },
   openGraph: {
-    title: "Cellar Door — AI Wine Cellar Management",
-    description:
-      "Open-source, AI-powered wine cellar management — track, organize, and analyze your collection with label scanning, community scores, and a visual cellar map. Free to self-host.",
+    title: "Cripp Drinks",
+    description: "Private cellar & drinks collection.",
     url: SITE_URL,
     type: "website",
   },
@@ -26,49 +23,31 @@ export default function Page() {
     redirect("/cellar");
   }
 
-  // Entity structured data: tells Google what the site IS (a product with a
-  // company behind it, plus a content feed) rather than leaving it to infer
-  // from marketing copy. AdSense's quality assessment reads the public
-  // surface; an explicit Organization + WebApplication + WebSite graph is
-  // the standard way a real product documents itself.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: "Golive Ready, LLC",
-        url: SITE_URL,
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: "Cellar Door",
-        publisher: { "@id": `${SITE_URL}/#organization` },
-      },
-      {
-        "@type": "WebApplication",
-        "@id": `${SITE_URL}/#app`,
-        name: "Cellar Door",
-        url: SITE_URL,
-        applicationCategory: "LifestyleApplication",
-        operatingSystem: "Web, Android, iOS",
-        description:
-          "Open-source, AI-powered wine cellar management — track, organize, and analyze your collection with label scanning, community scores, and a visual cellar map.",
-        publisher: { "@id": `${SITE_URL}/#organization` },
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      },
-    ],
-  };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <LandingPage />
-    </>
+    <main className="min-h-screen flex flex-col items-center justify-center bg-zinc-950 text-zinc-100 px-6">
+      <div className="max-w-md w-full text-center space-y-6">
+        <div className="space-y-2">
+          <h1 className="text-4xl font-bold tracking-tight">
+            Cripp <span className="text-[#1D5D8B]">Drinks</span>
+          </h1>
+          <p className="text-zinc-400 text-sm">
+            Private cellar &amp; drinks collection.
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+          <Link
+            href="/login"
+            className="inline-flex items-center justify-center rounded-md bg-[#1D5D8B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#174b70] transition-colors"
+          >
+            Sign In
+          </Link>
+        </div>
+      </div>
+
+      <footer className="absolute bottom-6 text-xs text-zinc-600">
+        crippdrinks.cloud.run
+      </footer>
+    </main>
   );
 }
