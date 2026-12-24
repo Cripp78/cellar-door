@@ -1,0 +1,20 @@
+name: Sync Upstream Changes
+on:
+  schedule:
+    - cron: '0 16 * * *' # Runs daily at 2:00 AM AEDT
+  workflow_dispatch:      # Adds a manual "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync fork with upstream
+        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.1
+        with:
+          upstream_sync_repo: golive-ready-llc/cellar-door
+          upstream_sync_branch: main
+          target_sync_branch: main
+          github_token: ${{ secrets.GITHUB_TOKEN }}
